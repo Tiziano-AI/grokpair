@@ -285,11 +285,12 @@ views, pagination, attention expiry and recovery.
   useful slices. Do not substitute a same-model reviewer, a majority vote or a
   ceremonial panel.
 - The coordinating agent may integrate checked increments directly on `main`
-  with descriptive commits, unless the task narrows that authority. Check the
-  actual remote and visibility before every push. The owner permits pushes to
-  this product's private origin; each public push needs explicit authorization.
-  Repository creation, rename, visibility changes and shared-marketplace entries
-  need their own authority. Public preparation alone authorizes none of those
+  with descriptive commits, unless the task narrows that authority. `origin`
+  is the public `Tiziano-AI/grokpair` repository, so every push to it is public
+  and needs the owner's explicit authorization; before each push, check the
+  actual remote, its visibility and the whole outgoing range. Repository
+  creation, rename, visibility changes and shared-marketplace entries need
+  their own authority. Public preparation alone authorizes none of those
   effects. A release is an annotated tag `vX.Y.Z` on the commit that carries
   that version, because both hosts pin a marketplace to a Git ref. No npm
   publication and no automatic app restart.
