@@ -280,6 +280,8 @@ views, pagination, attention expiry and recovery.
 
 ## Review, integration and release
 
+Follow the shared [release convention](https://github.com/Tiziano-AI/plugins/blob/main/AGENTS.md#release-convention).
+
 - Adversarial review is done by Grok through grokpair itself (the installed
   plugin, or `node plugin/bin/grokpair` from the checkout), in one to three
   useful slices. Do not substitute a same-model reviewer, a majority vote or a
