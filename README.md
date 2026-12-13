@@ -36,10 +36,10 @@ pinned pnpm and the lockfile; see [AGENTS](AGENTS.md#build-test-and-inspect).
 
 ## Install
 
-Add the [Tiziano AI marketplace](https://github.com/Tiziano-AI/plugins), then
-install **`grokpair@tiziano-ai`**. Adding the catalog does not install its
-other plugins. Installing Grokpair does not start a collaborator or sign you
-into Grok Build.
+Add the [Tiziano AI marketplace](https://github.com/Tiziano-AI/plugins) once,
+then install **`grokpair@tiziano-ai`**. If the marketplace is already registered,
+skip the first command. If it needs refreshing, read [Update](#update-disable-or-uninstall)
+first. Installing Grokpair does not start a collaborator or sign you into Grok Build.
 
 **Codex**
 
@@ -215,12 +215,14 @@ claude plugin install grokpair@grokpair --scope user
 
 ## Update, disable or uninstall
 
-Refresh the `tiziano-ai` catalog and update only Grokpair through the owning
-host's native controls; the [marketplace guide](https://github.com/Tiziano-AI/plugins#update-or-remove)
-shows the host commands. Before replacing an active version, account for its
-collaborators, pending decisions, workers and native processes. Installation
-does not end detached work or fence old writers. [RELEASE](RELEASE.md) owns
-the cutover procedure.
+Before replacing an active version, account for its collaborators, pending
+decisions, workers and native processes. Installation does not end detached
+work or fence old writers. Follow the [cutover procedure](RELEASE.md#install-only-the-final-distribution-without-disturbing-consumers).
+
+**In Codex, upgrading `tiziano-ai` can reinstall other configured plugins
+from that marketplace, even disabled ones.** If any must stay as they are,
+skip the marketplace upgrade. For `grokpair@tiziano-ai`, follow the
+[update instructions for your host](https://github.com/Tiziano-AI/plugins#update).
 
 All hosts share one store at `~/.local/state/grokpair`. `GROKPAIR_HOME`
 overrides it; set it for every host or for none, or each host will see its own
