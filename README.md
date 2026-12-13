@@ -219,9 +219,16 @@ Before replacing an active version, account for its collaborators, pending
 decisions, workers and native processes. Installation does not end detached
 work or fence old writers. Follow the [cutover procedure](RELEASE.md#install-only-the-final-distribution-without-disturbing-consumers).
 
-**In Codex, upgrading `tiziano-ai` can reinstall other configured plugins
-from that marketplace, even disabled ones.** If any must stay as they are,
-skip the marketplace upgrade. For `grokpair@tiziano-ai`, follow the
+**Codex cannot limit a marketplace upgrade to grokpair.** When the catalog
+changes, Codex can reinstall every configured `tiziano-ai` plugin, even
+disabled plugins and unchanged versions. This can happen at startup, without
+waiting for your cutover or ending detached work. Skipping the command does
+not protect cached files. Keep work outside the plugin cache.
+
+If only grokpair may change and other `tiziano-ai` plugins are configured,
+do not run the Codex marketplace upgrade. Run it only when the cutover is
+ready and you can allow all affected plugins to be reinstalled.
+For `grokpair@tiziano-ai`, follow the
 [update instructions for your host](https://github.com/Tiziano-AI/plugins#update).
 
 All hosts share one store at `~/.local/state/grokpair`. `GROKPAIR_HOME`
